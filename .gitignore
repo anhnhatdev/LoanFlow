@@ -1,0 +1,40 @@
+## .NET / C#
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+TestResults/
+*.trx
+*.coverlet.xml
+
+## Node.js / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.cache/
+frontend/coverage/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+## IDEs & OS
+.idea/
+.vscode/
+*.swp
+*.DS_Store
+Thumbs.db
+appsettings.Development.json
+appsettings.Local.json
+*.local.json
+
+## Uploads & Local Storage
+backend/src/LoanFlow.Api/uploads/
+uploads/
+logs/
+*.log
+# Internal Specs & Planning
+SPEC-Loan-Approval-Workflow.md
+*.spec.md

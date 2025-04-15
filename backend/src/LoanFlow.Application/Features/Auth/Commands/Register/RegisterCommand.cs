@@ -52,7 +52,7 @@ public class RegisterCommandHandler : IRequestHandler<RegisterCommand, Result<Au
         var refreshTokenString = _jwtTokenGenerator.GenerateRefreshToken();
         var refreshTokenExpiry = DateTime.UtcNow.AddDays(7);
 
-        var refreshToken = new RefreshToken(user.Id, refreshTokenString, jwtId, refreshTokenExpiry);
+        var refreshToken = new Domain.Entities.RefreshToken(user.Id, refreshTokenString, jwtId, refreshTokenExpiry);
         _context.RefreshTokens.Add(refreshToken);
 
         await _context.SaveChangesAsync(cancellationToken);

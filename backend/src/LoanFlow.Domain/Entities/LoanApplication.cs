@@ -121,6 +121,9 @@ public class LoanApplication : BaseEntity
         UpdatedAtUtc = DateTime.UtcNow;
     }
 
+    public bool IsFinalState => Status is LoanStatus.Rejected or LoanStatus.Disbursed or LoanStatus.Cancelled;
+    public bool CanBeCancelledByCustomer => Status is LoanStatus.Draft or LoanStatus.Submitted or LoanStatus.UnderReview or LoanStatus.PendingDocuments or LoanStatus.WaitingApproval;
+
     public void SetApproverDecision(Guid approverId, string? notes, string? rejectionReason = null)
     {
         ApproverId = approverId;

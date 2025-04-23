@@ -7,6 +7,9 @@ public interface ILoanFlowDbContext
 {
     DbSet<User> Users { get; }
     DbSet<RefreshToken> RefreshTokens { get; }
+    DbSet<LoanApplication> LoanApplications { get; }
+    DbSet<LoanDocument> LoanDocuments { get; }
+    DbSet<LoanStatusHistory> LoanStatusHistories { get; }
 
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
 }

@@ -13,6 +13,9 @@ public class LoanFlowDbContext : DbContext, ILoanFlowDbContext
 
     public DbSet<User> Users => Set<User>();
     public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
+    public DbSet<LoanApplication> LoanApplications => Set<LoanApplication>();
+    public DbSet<LoanDocument> LoanDocuments => Set<LoanDocument>();
+    public DbSet<LoanStatusHistory> LoanStatusHistories => Set<LoanStatusHistory>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

@@ -1,6 +1,7 @@
 using LoanFlow.Application.Common.Interfaces;
 using LoanFlow.Infrastructure.Authentication;
 using LoanFlow.Infrastructure.Persistence;
+using LoanFlow.Infrastructure.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -20,6 +21,7 @@ public static class DependencyInjection
         services.AddScoped<ILoanFlowDbContext>(provider => provider.GetRequiredService<LoanFlowDbContext>());
         services.AddSingleton<IJwtTokenGenerator, JwtTokenGenerator>();
         services.AddSingleton<IPasswordHasher, PasswordHasher>();
+        services.AddScoped<IFileStorageService, LocalFileStorageService>();
 
         return services;
     }

@@ -36,6 +36,8 @@ public class GlobalExceptionMiddleware
 
         var (statusCode, message, errorCode) = exception switch
         {
+            ConcurrencyException ce => (HttpStatusCode.Conflict, ce.Message, ce.ErrorCode),
+            Microsoft.EntityFrameworkCore.DbUpdateConcurrencyException => (HttpStatusCode.Conflict, "The loan application was modified concurrently by another user. Please reload the latest data.", "CONCURRENCY_CONFLICT"),
             DomainException de => (HttpStatusCode.BadRequest, de.Message, de.ErrorCode),
             KeyNotFoundException knf => (HttpStatusCode.NotFound, knf.Message, "RESOURCE_NOT_FOUND"),
             UnauthorizedAccessException uae => (HttpStatusCode.Unauthorized, uae.Message, "UNAUTHORIZED"),

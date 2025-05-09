@@ -22,6 +22,7 @@ public static class DependencyInjection
         services.AddSingleton<IJwtTokenGenerator, JwtTokenGenerator>();
         services.AddSingleton<IPasswordHasher, PasswordHasher>();
         services.AddScoped<IFileStorageService, LocalFileStorageService>();
+        services.AddScoped<IReviewerAssignmentService, ReviewerAssignmentService>();
 
         return services;
     }

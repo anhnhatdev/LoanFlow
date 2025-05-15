@@ -47,6 +47,8 @@ public static class AuthExtensions
                 UserRole.Admin.ToString()));
         });
 
+        services.AddSingleton<IAuthorizationHandler, Authorization.CanApproveLoanAuthorizationHandler>();
+
         return services;
     }
 }

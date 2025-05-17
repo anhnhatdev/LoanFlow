@@ -1,6 +1,7 @@
 using System.Text;
 using LoanFlow.Domain.Enums;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.IdentityModel.Tokens;
 
 namespace LoanFlow.Api.Extensions;

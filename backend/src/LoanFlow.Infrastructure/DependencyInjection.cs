@@ -24,6 +24,16 @@ public static class DependencyInjection
         services.AddScoped<IFileStorageService, LocalFileStorageService>();
         services.AddScoped<IReviewerAssignmentService, ReviewerAssignmentService>();
 
+        // Hangfire Background Scheduler
+        services.AddHangfire(config =>
+        {
+            config.SetDataCompatibilityLevel(Hangfire.CompatibilityLevel.Version_180)
+                  .UseSimpleAssemblyNameTypeSerializer()
+                  .UseRecommendedSerializerSettings()
+                  .UseSqlServerStorage(connectionString);
+        });
+        services.AddHangfireServer();
+
         return services;
     }
 }

@@ -23,6 +23,7 @@ public static class DependencyInjection
         services.AddSingleton<IPasswordHasher, PasswordHasher>();
         services.AddScoped<IFileStorageService, LocalFileStorageService>();
         services.AddScoped<IReviewerAssignmentService, ReviewerAssignmentService>();
+        services.AddScoped<IEmailService, EmailService>();
 
         // Hangfire Background Scheduler
         services.AddHangfire(config =>

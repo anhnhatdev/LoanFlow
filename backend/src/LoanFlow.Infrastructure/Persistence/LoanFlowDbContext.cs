@@ -16,6 +16,7 @@ public class LoanFlowDbContext : DbContext, ILoanFlowDbContext
     public DbSet<LoanApplication> LoanApplications => Set<LoanApplication>();
     public DbSet<LoanDocument> LoanDocuments => Set<LoanDocument>();
     public DbSet<LoanStatusHistory> LoanStatusHistories => Set<LoanStatusHistory>();
+    public DbSet<Notification> Notifications => Set<Notification>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

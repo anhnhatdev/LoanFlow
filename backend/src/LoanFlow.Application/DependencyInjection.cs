@@ -12,6 +12,8 @@ public static class DependencyInjection
 
         services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(assembly));
         services.AddValidatorsFromAssembly(assembly);
+        services.AddScoped<Features.Notifications.Services.ILoanNotificationService, Features.Notifications.Services.LoanNotificationService>();
+        services.AddScoped<Features.Loans.Jobs.IAutoCancelOverdueApplicationsJob, Features.Loans.Jobs.AutoCancelOverdueApplicationsJob>();
 
         return services;
     }

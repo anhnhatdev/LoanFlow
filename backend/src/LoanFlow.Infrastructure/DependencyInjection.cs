@@ -1,3 +1,4 @@
+using Hangfire;
 using LoanFlow.Application.Common.Interfaces;
 using LoanFlow.Infrastructure.Authentication;
 using LoanFlow.Infrastructure.Persistence;
@@ -23,6 +24,17 @@ public static class DependencyInjection
         services.AddSingleton<IPasswordHasher, PasswordHasher>();
         services.AddScoped<IFileStorageService, LocalFileStorageService>();
         services.AddScoped<IReviewerAssignmentService, ReviewerAssignmentService>();
+        services.AddScoped<IEmailService, EmailService>();
+
+        // Hangfire Background Scheduler
+        services.AddHangfire(config =>
+        {
+            config.SetDataCompatibilityLevel(Hangfire.CompatibilityLevel.Version_180)
+                  .UseSimpleAssemblyNameTypeSerializer()
+                  .UseRecommendedSerializerSettings()
+                  .UseSqlServerStorage(connectionString);
+        });
+        services.AddHangfireServer();
 
         return services;
     }

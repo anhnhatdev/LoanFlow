@@ -1,6 +1,9 @@
+using Hangfire;
 using LoanFlow.Api.Extensions;
+using LoanFlow.Api.Filters;
 using LoanFlow.Api.Middleware;
 using LoanFlow.Application;
+using LoanFlow.Application.Features.Loans.Jobs;
 using LoanFlow.Infrastructure;
 using Serilog;
 
@@ -47,6 +50,18 @@ if (app.Environment.IsDevelopment())
         c.SwaggerEndpoint("/swagger/v1/swagger.json", "LoanFlow API v1");
         c.RoutePrefix = "swagger";
     });
+
+    try
+    {
+        app.UseHangfireDashboard("/hangfire", new DashboardOptions
+        {
+            Authorization = new[] { new HangfireAuthorizationFilter() }
+        });
+    }
+    catch (Exception ex)
+    {
+        Log.Warning(ex, "Could not initialize Hangfire dashboard in the current runtime environment.");
+    }
 }
 
 app.UseCors("DefaultCorsPolicy");
@@ -56,6 +71,20 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+
+// Configure Hangfire Recurring Jobs if enabled
+try
+{
+    var cronExpression = app.Configuration["AutoCancel:CronExpression"] ?? "0 2 * * *";
+    RecurringJob.AddOrUpdate<IAutoCancelOverdueApplicationsJob>(
+        "auto-cancel-overdue-loans",
+        job => job.ExecuteAsync(CancellationToken.None),
+        cronExpression);
+}
+catch (Exception ex)
+{
+    Log.Warning(ex, "Could not schedule recurring Hangfire jobs.");
+}
 
 try
 {

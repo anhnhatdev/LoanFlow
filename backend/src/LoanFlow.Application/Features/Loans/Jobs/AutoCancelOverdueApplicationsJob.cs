@@ -1,4 +1,3 @@
-using Hangfire;
 using LoanFlow.Application.Common.Interfaces;
 using LoanFlow.Application.Features.Notifications.Services;
 using LoanFlow.Domain.Entities;
@@ -34,7 +33,6 @@ public class AutoCancelOverdueApplicationsJob : IAutoCancelOverdueApplicationsJo
         _logger = logger;
     }
 
-    [AutomaticRetry(Attempts = 3)]
     public async Task ExecuteAsync(CancellationToken cancellationToken = default)
     {
         var daysLimit = int.TryParse(_configuration["AutoCancel:PendingDocumentsDaysLimit"], out var days) ? days : 7;

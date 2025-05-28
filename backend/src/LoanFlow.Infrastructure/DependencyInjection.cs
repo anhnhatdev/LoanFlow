@@ -26,6 +26,23 @@ public static class DependencyInjection
         services.AddScoped<IReviewerAssignmentService, ReviewerAssignmentService>();
         services.AddScoped<IEmailService, EmailService>();
 
+        // Caching
+        services.AddMemoryCache();
+        var redisConnectionString = configuration.GetConnectionString("Redis");
+        if (!string.IsNullOrWhiteSpace(redisConnectionString))
+        {
+            try
+            {
+                services.AddSingleton<StackExchange.Redis.IConnectionMultiplexer>(
+                    StackExchange.Redis.ConnectionMultiplexer.Connect(redisConnectionString));
+            }
+            catch
+            {
+                // Fallback to in-memory if Redis host is not reachable
+            }
+        }
+        services.AddSingleton<ICacheService, RedisCacheService>();
+
         // Hangfire Background Scheduler
         services.AddHangfire(config =>
         {

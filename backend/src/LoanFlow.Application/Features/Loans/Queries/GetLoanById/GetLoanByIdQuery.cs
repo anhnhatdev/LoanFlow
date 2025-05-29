@@ -14,10 +14,12 @@ public record GetLoanByIdQuery(Guid LoanApplicationId, Guid CurrentUserId) : IRe
 public class GetLoanByIdQueryHandler : IRequestHandler<GetLoanByIdQuery, Result<LoanDetailDto>>
 {
     private readonly ILoanFlowDbContext _context;
+    private readonly ICacheService _cacheService;
 
-    public GetLoanByIdQueryHandler(ILoanFlowDbContext context)
+    public GetLoanByIdQueryHandler(ILoanFlowDbContext context, ICacheService cacheService)
     {
         _context = context;
+        _cacheService = cacheService;
     }
 
     public async Task<Result<LoanDetailDto>> Handle(GetLoanByIdQuery request, CancellationToken cancellationToken)
@@ -26,6 +28,20 @@ public class GetLoanByIdQueryHandler : IRequestHandler<GetLoanByIdQuery, Result<
         if (currentUser is null)
         {
             return Result<LoanDetailDto>.Failure("User not found.", "USER_NOT_FOUND");
+        }
+
+        var cacheKey = $"loans:detail:{request.LoanApplicationId}";
+
+        // Attempt cache read
+        var cached = await _cacheService.GetAsync<LoanDetailDto>(cacheKey, cancellationToken);
+        if (cached != null)
+        {
+            // Verify customer authorization even on cached payload
+            if (currentUser.Role == UserRole.Customer && cached.CustomerId != currentUser.Id)
+            {
+                return Result<LoanDetailDto>.Failure("You do not have permission to view this loan application.", "UNAUTHORIZED_ACCESS");
+            }
+            return Result<LoanDetailDto>.Success(cached);
         }
 
         var loan = await _context.LoanApplications
@@ -103,6 +119,9 @@ public class GetLoanByIdQueryHandler : IRequestHandler<GetLoanByIdQuery, Result<
                 Note = h.Note
             }).ToList()
         };
+
+        // Cache for 5 minutes
+        await _cacheService.SetAsync(cacheKey, detailDto, TimeSpan.FromMinutes(5), cancellationToken);
 
         return Result<LoanDetailDto>.Success(detailDto);
     }

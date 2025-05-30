@@ -13,7 +13,10 @@ public record ApproveLoanCommand(
     Guid LoanApplicationId,
     Guid ApproverId,
     string? ApprovalNotes = null
-) : IRequest<Result<LoanApplicationDto>>;
+) : IRequest<Result<LoanApplicationDto>>, IInvalidatesCache
+{
+    public IEnumerable<string> CacheKeysToInvalidate => new[] { $"loans:detail:{LoanApplicationId}" };
+}
 
 public class ApproveLoanCommandHandler : IRequestHandler<ApproveLoanCommand, Result<LoanApplicationDto>>
 {

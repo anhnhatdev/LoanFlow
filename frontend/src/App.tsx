@@ -7,6 +7,10 @@ import { Register } from './pages/Register';
 import { Unauthorized } from './pages/Unauthorized';
 import { ProtectedRoute } from './components/common/ProtectedRoute';
 
+import { Dashboard } from './pages/customer/Dashboard';
+import { NewLoan } from './pages/customer/NewLoan';
+import { LoanDetail } from './pages/customer/LoanDetail';
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -29,13 +33,13 @@ export const App: React.FC = () => {
 
             {/* Protected Universal Dashboard */}
             <Route element={<ProtectedRoute />}>
-              <Route path="/dashboard" element={<div className="text-xl font-bold">Dashboard View</div>} />
-              <Route path="/loans/:id" element={<div className="text-xl font-bold">Loan Detail View</div>} />
+              <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/loans/:id" element={<LoanDetail />} />
             </Route>
 
             {/* Customer Routes */}
             <Route element={<ProtectedRoute allowedRoles={['Customer']} />}>
-              <Route path="/loans/new" element={<div className="text-xl font-bold">New Loan Application</div>} />
+              <Route path="/loans/new" element={<NewLoan />} />
             </Route>
 
             {/* Reviewer Routes */}

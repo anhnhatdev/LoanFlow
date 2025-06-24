@@ -11,6 +11,11 @@ import { Dashboard } from './pages/customer/Dashboard';
 import { NewLoan } from './pages/customer/NewLoan';
 import { LoanDetail } from './pages/customer/LoanDetail';
 
+import { ReviewerQueue } from './pages/reviewer/ReviewerQueue';
+import { ReviewerWorkspace } from './pages/reviewer/ReviewerWorkspace';
+import { ApproverQueue } from './pages/approver/ApproverQueue';
+import { ApproverWorkspace } from './pages/approver/ApproverWorkspace';
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -44,12 +49,14 @@ export const App: React.FC = () => {
 
             {/* Reviewer Routes */}
             <Route element={<ProtectedRoute allowedRoles={['Reviewer', 'Admin']} />}>
-              <Route path="/reviewer/queue" element={<div className="text-xl font-bold">Reviewer Queue</div>} />
+              <Route path="/reviewer/queue" element={<ReviewerQueue />} />
+              <Route path="/reviewer/workspace/:id" element={<ReviewerWorkspace />} />
             </Route>
 
             {/* Approver Routes */}
             <Route element={<ProtectedRoute allowedRoles={['Approver', 'Admin']} />}>
-              <Route path="/approver/queue" element={<div className="text-xl font-bold">Approver Queue</div>} />
+              <Route path="/approver/queue" element={<ApproverQueue />} />
+              <Route path="/approver/workspace/:id" element={<ApproverWorkspace />} />
             </Route>
 
             {/* Admin Routes */}

@@ -15,6 +15,9 @@ import { ReviewerQueue } from './pages/reviewer/ReviewerQueue';
 import { ReviewerWorkspace } from './pages/reviewer/ReviewerWorkspace';
 import { ApproverQueue } from './pages/approver/ApproverQueue';
 import { ApproverWorkspace } from './pages/approver/ApproverWorkspace';
+import { AdminDashboard } from './pages/admin/AdminDashboard';
+import { AdminManagement } from './pages/admin/AdminManagement';
+import { AdminAudit } from './pages/admin/AdminAudit';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -61,8 +64,9 @@ export const App: React.FC = () => {
 
             {/* Admin Routes */}
             <Route element={<ProtectedRoute allowedRoles={['Admin']} />}>
-              <Route path="/admin/management" element={<div className="text-xl font-bold">Admin Management</div>} />
-              <Route path="/admin/audit" element={<div className="text-xl font-bold">Audit History</div>} />
+              <Route path="/admin/dashboard" element={<AdminDashboard />} />
+              <Route path="/admin/management" element={<AdminManagement />} />
+              <Route path="/admin/audit" element={<AdminAudit />} />
             </Route>
 
             {/* Default Catch-all */}

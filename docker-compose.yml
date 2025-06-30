@@ -1,0 +1,66 @@
+version: '3.8'
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: loanflow-sqlserver
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=LoanFlowStrongPass2025!
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P LoanFlowStrongPass2025! -C -Q 'SELECT 1' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: loanflow-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: loanflow-api
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ConnectionStrings__DefaultConnection=Server=sqlserver;Database=LoanFlowDb;User Id=sa;Password=LoanFlowStrongPass2025!;TrustServerCertificate=True;MultipleActiveResultSets=true;
+      - ConnectionStrings__Redis=redis:6379
+      - JwtSettings__Secret=LoanFlowSuperSecureMasterKey2025ForJwtAuthenticationProductionLengthRequirement!
+      - JwtSettings__Issuer=LoanFlowApi
+      - JwtSettings__Audience=LoanFlowClient
+      - AutoCancel__PendingDocumentsDaysLimit=7
+    ports:
+      - "5000:5000"
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: loanflow-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - api
+
+volumes:
+  sqlserver_data:
+  redis_data:

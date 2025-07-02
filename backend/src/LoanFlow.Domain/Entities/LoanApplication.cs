@@ -61,6 +61,9 @@ public class LoanApplication : BaseEntity
 
     public void AddDocument(LoanDocument document)
     {
+        if (Documents.Count >= 10)
+            throw new DomainException("A loan application cannot have more than 10 attached documents.", "MAX_DOCUMENTS_REACHED");
+
         Documents.Add(document);
         UpdatedAtUtc = DateTime.UtcNow;
     }

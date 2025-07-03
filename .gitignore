@@ -35,6 +35,11 @@ backend/src/LoanFlow.Api/uploads/
 uploads/
 logs/
 *.log
+# Local Databases
+*.db
+*.db-shm
+*.db-wal
+
 # Internal Specs & Planning
 SPEC-Loan-Approval-Workflow.md
 *.spec.md

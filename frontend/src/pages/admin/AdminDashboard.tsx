@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { apiClient } from '../../services/api';
-import { ApiResponse } from '../../types/auth';
+import type { ApiResponse } from '../../types/auth';
 import {
   TrendingUp,
   Banknote,

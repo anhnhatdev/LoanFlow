@@ -23,7 +23,11 @@ builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddJwtAuthentication(builder.Configuration);
 
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter());
+    });
 builder.Services.AddResponseCompression();
 builder.Services.AddSwaggerDocumentation();
 builder.Services.AddCors(options =>
@@ -86,6 +90,20 @@ try
 catch (Exception ex)
 {
     Log.Warning(ex, "Could not schedule recurring Hangfire jobs.");
+}
+
+// Auto-create database schema if localdb is present
+using (var scope = app.Services.CreateScope())
+{
+    try
+    {
+        var context = scope.ServiceProvider.GetRequiredService<LoanFlow.Infrastructure.Persistence.LoanFlowDbContext>();
+        context.Database.EnsureCreated();
+    }
+    catch (Exception ex)
+    {
+        Log.Warning(ex, "Database EnsureCreated skipped or failed on startup.");
+    }
 }
 
 try

@@ -28,7 +28,7 @@ public class LoanApplication : BaseEntity
     public DateTime? CancelledAtUtc { get; private set; }
 
     // Concurrency Token
-    public byte[] RowVersion { get; set; } = Array.Empty<byte>();
+    public byte[] RowVersion { get; set; } = Guid.NewGuid().ToByteArray();
 
     // Navigation properties
     public User? Customer { get; private set; }

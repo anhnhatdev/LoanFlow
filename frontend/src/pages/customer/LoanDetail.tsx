@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { apiClient } from '../../services/api';
-import { ApiResponse } from '../../types/auth';
-import { LoanApplication } from '../../types/loan';
+import type { ApiResponse } from '../../types/auth';
+import type { LoanApplication } from '../../types/loan';
 import { Badge } from '../../components/common/Badge';
 import { Timeline } from '../../components/loans/Timeline';
 import { DocumentUploader } from '../../components/loans/DocumentUploader';

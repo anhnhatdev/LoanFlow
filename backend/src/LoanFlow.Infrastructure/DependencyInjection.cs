@@ -1,4 +1,5 @@
 using Hangfire;
+using Hangfire.MemoryStorage;
 using LoanFlow.Application.Common.Interfaces;
 using LoanFlow.Infrastructure.Authentication;
 using LoanFlow.Infrastructure.Persistence;
@@ -13,11 +14,21 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
-        var connectionString = configuration.GetConnectionString("DefaultConnection") 
-            ?? "Server=(localdb)\\mssqllocaldb;Database=LoanFlowDb;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True";
+        var connectionString = configuration.GetConnectionString("DefaultConnection");
+        var provider = configuration["DatabaseProvider"] ?? "Sqlite";
 
         services.AddDbContext<LoanFlowDbContext>(options =>
-            options.UseSqlServer(connectionString));
+        {
+            if (provider.Equals("SqlServer", StringComparison.OrdinalIgnoreCase) && !string.IsNullOrWhiteSpace(connectionString))
+            {
+                options.UseSqlServer(connectionString);
+            }
+            else
+            {
+                var sqliteConn = configuration.GetConnectionString("SqliteConnection") ?? "Data Source=loanflow.db";
+                options.UseSqlite(sqliteConn);
+            }
+        });
 
         services.AddScoped<ILoanFlowDbContext>(provider => provider.GetRequiredService<LoanFlowDbContext>());
         services.AddSingleton<IJwtTokenGenerator, JwtTokenGenerator>();
@@ -49,7 +60,7 @@ public static class DependencyInjection
             config.SetDataCompatibilityLevel(Hangfire.CompatibilityLevel.Version_180)
                   .UseSimpleAssemblyNameTypeSerializer()
                   .UseRecommendedSerializerSettings()
-                  .UseSqlServerStorage(connectionString);
+                  .UseMemoryStorage();
         });
         services.AddHangfireServer();
 

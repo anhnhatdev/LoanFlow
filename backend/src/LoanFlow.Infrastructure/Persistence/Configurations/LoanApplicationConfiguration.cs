@@ -46,7 +46,7 @@ public class LoanApplicationConfiguration : IEntityTypeConfiguration<LoanApplica
 
         // Optimistic Concurrency Token
         builder.Property(l => l.RowVersion)
-            .IsRowVersion();
+            .IsConcurrencyToken();
 
         // Foreign Key Relationships
         builder.HasOne(l => l.Customer)

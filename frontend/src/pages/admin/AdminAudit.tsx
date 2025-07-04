@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { apiClient } from '../../services/api';
-import { ApiResponse } from '../../types/auth';
-import { LoanStatusHistory, PaginatedList } from '../../types/loan';
+import type { ApiResponse } from '../../types/auth';
+import type { LoanStatusHistory, PaginatedList } from '../../types/loan';
 import { Badge } from '../../components/common/Badge';
 import { History, ChevronLeft, ChevronRight, User, Clock } from 'lucide-react';
 import { format } from 'date-fns';

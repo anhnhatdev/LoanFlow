@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { Upload, FileText, CheckCircle2, AlertCircle, Trash2 } from 'lucide-react';
-import { DocumentType } from '../../types/loan';
+import type { DocumentType } from '../../types/loan';
 import { apiClient } from '../../services/api';
-import { ApiResponse } from '../../types/auth';
+import type { ApiResponse } from '../../types/auth';
 
 interface DocumentUploaderProps {
   loanId: string;

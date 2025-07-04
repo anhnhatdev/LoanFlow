@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { apiClient } from '../services/api';
-import { ApiResponse, AuthResponse, UserRole } from '../types/auth';
+import type { ApiResponse, AuthResponse, UserRole } from '../types/auth';
 
 export interface UserSession {
   userId: string;

@@ -1,8 +1,8 @@
 import React, { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { apiClient } from '../../services/api';
-import { ApiResponse } from '../../types/auth';
-import { LoanApplication, DocumentType } from '../../types/loan';
+import type { ApiResponse } from '../../types/auth';
+import type { LoanApplication, DocumentType } from '../../types/loan';
 import {
   DollarSign,
   Calendar,

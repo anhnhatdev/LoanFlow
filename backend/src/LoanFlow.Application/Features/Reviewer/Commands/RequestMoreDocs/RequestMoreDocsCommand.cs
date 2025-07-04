@@ -44,9 +44,14 @@ public class RequestMoreDocsCommandHandler : IRequestHandler<RequestMoreDocsComm
             return Result<LoanApplicationDto>.Failure("Reviewer not found.", "REVIEWER_NOT_FOUND");
         }
 
-        if (loan.ReviewerId != request.ReviewerId && reviewer.Role != UserRole.Admin)
+        if (loan.ReviewerId.HasValue && loan.ReviewerId != request.ReviewerId && reviewer.Role != UserRole.Admin)
         {
             return Result<LoanApplicationDto>.Failure("You are not the designated reviewer for this application.", "UNAUTHORIZED_REVIEWER");
+        }
+
+        if (!loan.ReviewerId.HasValue)
+        {
+            loan.AssignReviewer(request.ReviewerId);
         }
 
         var currentStatus = loan.Status;

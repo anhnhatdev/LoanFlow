@@ -8,7 +8,6 @@ import {
   CheckSquare,
   ShieldCheck,
   BarChart3,
-  Settings,
 } from 'lucide-react';
 
 export const Sidebar: React.FC = () => {

@@ -25,19 +25,8 @@ public class ApprovalWorkflowTests : IClassFixture<WebApplicationFactory<Program
     {
         var customFactory = factory.WithWebHostBuilder(builder =>
         {
-            builder.ConfigureServices(services =>
-            {
-                var descriptor = services.SingleOrDefault(d => d.ServiceType == typeof(DbContextOptions<LoanFlowDbContext>));
-                if (descriptor != null)
-                {
-                    services.Remove(descriptor);
-                }
-
-                services.AddDbContext<LoanFlowDbContext>(options =>
-                {
-                    options.UseInMemoryDatabase(DbName);
-                });
-            });
+            builder.UseSetting("DatabaseProvider", "InMemory");
+            builder.UseSetting("InMemoryDbName", DbName);
         });
 
         _client = customFactory.CreateClient();

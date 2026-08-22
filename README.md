@@ -1,6 +1,6 @@
 # LoanFlow - Enterprise Loan Approval & Workflow Automation Platform
 
-A production-ready, highly compliant enterprise loan intake, underwriting, and approval system built with **.NET 8 Clean Architecture**, **Entity Framework Core**, **Redis**, **Hangfire**, and **React 18 + Vite + TypeScript**.
+A production-ready, highly compliant enterprise loan intake, underwriting, and approval system built with **.NET 10 Clean Architecture**, **Entity Framework Core 10**, **Scalar OpenAPI**, **Redis**, **Hangfire**, and **React 19 + Vite 8 + Tailwind CSS v4 + TypeScript 6**.
 
 Designed specifically to address banking compliance requirements: strict **4-Eyes Principle (Dual-Control)**, **Anti-Conflict of Interest** enforcement, **Optimistic Concurrency (RowVersion)**, **Distributed Caching**, and **Automated Overdue Cancellation Jobs**.
 
@@ -73,21 +73,22 @@ LoanFlow/
 
 ### Prerequisites
 
-- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
-- [Node.js 20+](https://nodejs.org/)
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
+- [Node.js 22+](https://nodejs.org/)
 - [Docker & Docker Compose](https://www.docker.com/) (optional, for containerized run)
-- Local SQL Server or LocalDB
+- Local SQL Server or LocalDB / SQLite
 
 ### Running with Docker Compose
 
-To spin up the complete environment (SQL Server 2022, Redis, .NET 8 Web API, and Vite React UI):
+To spin up the complete environment (SQL Server 2022, Redis, .NET 10 Web API, and Vite React UI):
 
 ```bash
 docker compose up --build -d
 ```
 
 - **Frontend Portal**: http://localhost:80
-- **Swagger Documentation**: http://localhost:5000/swagger
+- **Scalar API Interactive Documentation**: http://localhost:5000/scalar/v1
+- **OpenAPI Specification**: http://localhost:5000/openapi/v1.json
 - **Hangfire Dashboard**: http://localhost:5000/hangfire
 
 ---
@@ -120,7 +121,7 @@ The React frontend starts at `http://localhost:5173`.
 
 ## Test Execution
 
-The backend contains a test suite across 3 test projects (52 test cases covering unit logic, caching, jobs, and integration endpoints):
+The backend contains a comprehensive automated test suite across 3 test projects (56 test cases covering unit logic, caching, jobs, and integration endpoints):
 
 ```bash
 cd backend
@@ -128,9 +129,9 @@ dotnet test --verbosity normal
 ```
 
 Test coverage includes:
-1. **Domain Unit Tests**: Deterministic state machine paths, borrowing capacity rules (12x multiplier with 2B VND ceiling).
-2. **Application Tests**: Command validators, cache decorators, auto-cancellation logic, email notifications.
-3. **Integration Tests**: End-to-end loan intake, document uploading, reviewer proposals, 4-Eyes anti-conflict enforcement, and token rotation.
+1. **Domain Unit Tests (34 tests)**: Deterministic state machine paths, borrowing capacity rules (12x multiplier with 2B VND ceiling).
+2. **Application Tests (14 tests)**: Command validators, cache decorators, auto-cancellation logic, email notifications.
+3. **Integration Tests (8 tests)**: End-to-end loan intake, document uploading, reviewer proposals, 4-Eyes anti-conflict enforcement, and token rotation.
 
 ---
 

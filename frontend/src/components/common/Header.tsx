@@ -1,6 +1,6 @@
 import React from 'react';
 import { useAuth } from '../../context/AuthContext';
-import { LogOut, User, Bell } from 'lucide-react';
+import { LogOut, Bell } from 'lucide-react';
 
 interface HeaderProps {
   onToggleSidebar?: () => void;

@@ -7,14 +7,11 @@ import { Badge } from '../../components/common/Badge';
 import { Modal } from '../../components/common/Modal';
 import { Timeline } from '../../components/loans/Timeline';
 import {
-  FileText,
-  Download,
   CheckCircle2,
   XCircle,
   Banknote,
   AlertCircle,
   ArrowLeft,
-  ShieldCheck,
 } from 'lucide-react';
 
 export const ApproverWorkspace: React.FC = () => {

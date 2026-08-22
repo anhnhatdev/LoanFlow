@@ -3,9 +3,7 @@ import { Link } from 'react-router-dom';
 import { apiClient } from '../../services/api';
 import type { ApiResponse } from '../../types/auth';
 import type { LoanApplication, PaginatedList } from '../../types/loan';
-import { Badge } from '../../components/common/Badge';
 import {
-  CheckSquare,
   AlertOctagon,
   ArrowUpRight,
   ChevronLeft,

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { apiClient } from '../../services/api';
 import type { ApiResponse } from '../../types/auth';
 import type { LoanApplication } from '../../types/loan';
@@ -7,9 +7,6 @@ import { Badge } from '../../components/common/Badge';
 import { Timeline } from '../../components/loans/Timeline';
 import { DocumentUploader } from '../../components/loans/DocumentUploader';
 import {
-  DollarSign,
-  Calendar,
-  Wallet,
   FileText,
   Download,
   AlertTriangle,
@@ -20,7 +17,6 @@ import {
 
 export const LoanDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
-  const navigate = useNavigate();
 
   const [loan, setLoan] = useState<LoanApplication | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);

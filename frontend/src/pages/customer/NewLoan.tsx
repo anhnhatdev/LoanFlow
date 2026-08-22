@@ -85,7 +85,7 @@ export const NewLoan: React.FC = () => {
 
     try {
       const response = await apiClient.post<ApiResponse<any>>(
-        `/api/loans/${createdLoan.Id || createdLoan.id}/documents`,
+        `/api/loans/${createdLoan.id}/documents`,
         formData,
         {
           headers: { 'Content-Type': 'multipart/form-data' },
@@ -110,7 +110,7 @@ export const NewLoan: React.FC = () => {
     setError(null);
     setIsSubmitting(true);
 
-    const loanId = createdLoan.Id || createdLoan.id;
+    const loanId = createdLoan.id;
 
     try {
       const response = await apiClient.post<ApiResponse<LoanApplication>>(`/api/loans/${loanId}/submit`);

@@ -4,7 +4,7 @@ export const checkConflictOfInterest = (reviewerId?: string, approverId?: string
 };
 
 export const validateReviewerProposal = (
-  type: 'requestDocs' | 'proposeApprove' | 'proposeReject',
+  _type: 'requestDocs' | 'proposeApprove' | 'proposeReject',
   remarks: string
 ): { isValid: boolean; error?: string } => {
   if (!remarks || !remarks.trim()) {

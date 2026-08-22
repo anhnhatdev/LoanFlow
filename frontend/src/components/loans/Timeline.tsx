@@ -1,6 +1,6 @@
 import type { LoanStatusHistory } from '../../types/loan';
 import { Badge } from '../common/Badge';
-import { Clock, User, CheckCircle2, AlertCircle, FileText } from 'lucide-react';
+import { Clock, User } from 'lucide-react';
 import { format } from 'date-fns';
 
 interface TimelineProps {

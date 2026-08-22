@@ -3,7 +3,7 @@ import { apiClient } from '../../services/api';
 import type { ApiResponse } from '../../types/auth';
 import type { LoanStatusHistory, PaginatedList } from '../../types/loan';
 import { Badge } from '../../components/common/Badge';
-import { History, ChevronLeft, ChevronRight, User, Clock } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { format } from 'date-fns';
 
 export const AdminAudit: React.FC = () => {

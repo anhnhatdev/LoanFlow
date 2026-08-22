@@ -5,6 +5,7 @@ using LoanFlow.Api.Middleware;
 using LoanFlow.Application;
 using LoanFlow.Application.Features.Loans.Jobs;
 using LoanFlow.Infrastructure;
+using Scalar.AspNetCore;
 using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -50,11 +51,11 @@ app.UseMiddleware<GlobalExceptionMiddleware>();
 
 if (app.Environment.IsDevelopment())
 {
-    app.UseSwagger();
-    app.UseSwaggerUI(c =>
+    app.MapOpenApi();
+    app.MapScalarApiReference(options =>
     {
-        c.SwaggerEndpoint("/swagger/v1/swagger.json", "LoanFlow API v1");
-        c.RoutePrefix = "swagger";
+        options.WithTitle("LoanFlow API - .NET 10");
+        options.WithTheme(ScalarTheme.Moon);
     });
 
     try

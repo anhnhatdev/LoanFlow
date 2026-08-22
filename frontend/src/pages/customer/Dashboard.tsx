@@ -11,8 +11,6 @@ import {
   Eye,
   ChevronLeft,
   ChevronRight,
-  TrendingUp,
-  FileCheck,
 } from 'lucide-react';
 
 export const Dashboard: React.FC = () => {

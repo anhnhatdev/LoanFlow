@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { apiClient } from '../../services/api';
 import type { ApiResponse, UserRole } from '../../types/auth';
-import { ShieldCheck, UserCheck, Users, Search, RefreshCw } from 'lucide-react';
 
 interface UserItem {
   id: string;

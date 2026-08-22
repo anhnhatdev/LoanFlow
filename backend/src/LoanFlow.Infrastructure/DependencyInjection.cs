@@ -19,7 +19,12 @@ public static class DependencyInjection
 
         services.AddDbContext<LoanFlowDbContext>(options =>
         {
-            if (provider.Equals("SqlServer", StringComparison.OrdinalIgnoreCase) && !string.IsNullOrWhiteSpace(connectionString))
+            if (provider.Equals("InMemory", StringComparison.OrdinalIgnoreCase))
+            {
+                var inMemoryDbName = configuration["InMemoryDbName"] ?? ("TestDb_" + Guid.NewGuid());
+                options.UseInMemoryDatabase(inMemoryDbName);
+            }
+            else if (provider.Equals("SqlServer", StringComparison.OrdinalIgnoreCase) && !string.IsNullOrWhiteSpace(connectionString))
             {
                 options.UseSqlServer(connectionString);
             }

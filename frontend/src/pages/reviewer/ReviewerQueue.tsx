@@ -5,12 +5,9 @@ import type { ApiResponse } from '../../types/auth';
 import type { LoanApplication, PaginatedList } from '../../types/loan';
 import { Badge } from '../../components/common/Badge';
 import {
-  Files,
-  Search,
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
-  ClipboardList,
 } from 'lucide-react';
 
 export const ReviewerQueue: React.FC = () => {

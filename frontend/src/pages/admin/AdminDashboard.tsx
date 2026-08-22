@@ -5,10 +5,6 @@ import {
   TrendingUp,
   Banknote,
   Clock,
-  CheckCircle2,
-  XCircle,
-  AlertTriangle,
-  Users,
   ShieldCheck,
 } from 'lucide-react';
 import {

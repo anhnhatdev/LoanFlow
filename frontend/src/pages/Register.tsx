@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import type { UserRole } from '../types/auth';
-import { ShieldCheck, Lock, Mail, User, Phone, ArrowRight, AlertCircle } from 'lucide-react';
+import { ShieldCheck, Lock, Mail, User, Phone, AlertCircle } from 'lucide-react';
 
 export const Register: React.FC = () => {
   const [fullName, setFullName] = useState('');
